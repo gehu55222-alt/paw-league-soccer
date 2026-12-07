@@ -1,0 +1,47 @@
+/* Page shell: the game canvas fills the window while keeping its 16:9
+   shape, letterboxed on the stadium-night background. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0b1526;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#stage {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, rgba(255, 246, 200, 0.16), transparent 60%),
+    linear-gradient(180deg, #101d38 0%, #0b1526 100%);
+}
+
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#fallback {
+  display: none;
+  color: #f7f3e8;
+}
+
+@media (max-width: 640px) {
+  #game {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
