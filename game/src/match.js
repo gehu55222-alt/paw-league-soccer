@@ -551,6 +551,12 @@ function awardRestart(state, team, x, y, label, sub) {
   taker.x = state.ball.x - state.attackDir[team] * 22;
   taker.y = state.ball.y;
   taker.dir = Math.atan2(PITCH.cy - taker.y, PITCH.cx - taker.x);
+  // The taker waits at the spot: a stale chase target from before the
+  // restart would walk the ball straight back over the line and loop
+  // throw-ins forever, so the match could never end.
+  taker.targetX = taker.x;
+  taker.targetY = taker.y;
+  taker.wantSprint = false;
   giveBall(state, taker);
   if (!state.demo && team === 0 && taker.role !== 'GK') state.controlled = taker;
   for (const player of state.players) player.think = 0;
